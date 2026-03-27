@@ -1,0 +1,131 @@
+version: "inferred"
+specHash: "crm-demo-2026-03-27"
+generatedAt: "2026-03-27T00:00:00Z"
+
+mappings:
+  - moduleId: customers
+    moduleName: 客户管理
+    locked: false
+    files:
+      - path: src/app/customers/page.tsx
+        type: page
+        pageId: customers_list
+      - path: src/app/customers/new/page.tsx
+        type: page
+        pageId: customers_create
+      - path: src/app/customers/[id]/page.tsx
+        type: page
+        pageId: customers_detail
+      - path: src/app/customers/[id]/edit/page.tsx
+        type: page
+        pageId: customers_edit
+      - path: src/components/customers/customers-table.tsx
+        type: component
+        sectionId: customers_table
+      - path: src/components/customers/customers-filter.tsx
+        type: component
+        sectionId: customers_filter
+      - path: src/components/customers/customers-form.tsx
+        type: component
+        sectionId: customers_form
+      - path: src/components/customers/customers-detail.tsx
+        type: component
+        sectionId: customers_detail_view
+      - path: src/mock/customers.ts
+        type: mock
+      - path: src/types/customers.ts
+        type: type
+
+  - moduleId: leads
+    moduleName: 销售线索
+    locked: false
+    files:
+      - path: src/app/leads/page.tsx
+        type: page
+        pageId: leads_list
+      - path: src/app/leads/new/page.tsx
+        type: page
+        pageId: leads_create
+      - path: src/app/leads/[id]/page.tsx
+        type: page
+        pageId: leads_detail
+      - path: src/app/leads/[id]/edit/page.tsx
+        type: page
+        pageId: leads_edit
+      - path: src/components/leads/leads-table.tsx
+        type: component
+        sectionId: leads_table
+      - path: src/components/leads/leads-filter.tsx
+        type: component
+        sectionId: leads_filter
+      - path: src/components/leads/leads-form.tsx
+        type: component
+        sectionId: leads_form
+      - path: src/components/leads/leads-detail.tsx
+        type: component
+        sectionId: leads_detail_view
+      - path: src/mock/leads.ts
+        type: mock
+      - path: src/types/leads.ts
+        type: type
+
+  - moduleId: followups
+    moduleName: 跟进记录
+    locked: false
+    files:
+      - path: src/app/followups/page.tsx
+        type: page
+        pageId: followups_list
+      - path: src/app/followups/create/page.tsx
+        type: page
+        pageId: followups_create
+      - path: src/app/followups/[id]/page.tsx
+        type: page
+        pageId: followups_detail
+      - path: src/app/followups/[id]/edit/page.tsx
+        type: page
+        pageId: followups_edit
+      - path: src/components/followups/followups-table.tsx
+        type: component
+        sectionId: followups_table
+      - path: src/components/followups/followups-filter.tsx
+        type: component
+        sectionId: followups_filter
+      - path: src/components/followups/followups-form.tsx
+        type: component
+        sectionId: followups_form
+      - path: src/components/followups/followups-detail.tsx
+        type: component
+        sectionId: followups_detail_view
+      - path: src/mock/followups.ts
+        type: mock
+      - path: src/types/followup.ts
+        type: type
+
+  - moduleId: dashboard
+    moduleName: 数据仪表盘
+    locked: false
+    files:
+      - path: src/app/dashboard/page.tsx
+        type: page
+        pageId: dashboard
+      - path: src/app/page.tsx
+        type: page
+        pageId: home_redirect
+
+  - moduleId: reports
+    moduleName: 数据报表
+    locked: false
+    files:
+      - path: src/app/reports/page.tsx
+        type: page
+        pageId: reports_home
+      - path: src/app/reports/sales/page.tsx
+        type: page
+        pageId: reports_sales
+      - path: src/app/reports/customers/page.tsx
+        type: page
+        pageId: reports_customers
+      - path: src/app/reports/performance/page.tsx
+        type: page
+        pageId: reports_performance

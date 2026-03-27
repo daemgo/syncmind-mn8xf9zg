@@ -1,0 +1,1135 @@
+{
+  "meta": {
+    "sourceMode": "dialog",
+    "specVersion": "inferred",
+    "specHash": "crm-demo-2026-03-27",
+    "techStack": {
+      "framework": "Next.js 16",
+      "language": "React",
+      "language": "TypeScript",
+      "styling": "Tailwind CSS v4",
+      "uiLibrary": "shadcn/ui"
+    }
+  },
+  "modules": [
+    {
+      "name": "customers",
+      "label": "客户管理",
+      "inferred": true,
+      "typeDefinition": {
+        "fields": [
+          {
+            "key": "id",
+            "type": "string",
+            "label": "客户ID",
+            "required": false,
+            "system": true
+          },
+          {
+            "key": "name",
+            "type": "text",
+            "label": "客户名称",
+            "required": true
+          },
+          {
+            "key": "company",
+            "type": "text",
+            "label": "公司名称",
+            "required": true
+          },
+          {
+            "key": "contact",
+            "type": "text",
+            "label": "联系人",
+            "required": true
+          },
+          {
+            "key": "phone",
+            "type": "text",
+            "label": "联系电话",
+            "required": true
+          },
+          {
+            "key": "email",
+            "type": "email",
+            "label": "邮箱",
+            "required": false
+          },
+          {
+            "key": "industry",
+            "type": "select",
+            "label": "行业",
+            "required": false,
+            "options": ["互联网", "金融", "制造业", "零售", "教育", "医疗", "其他"]
+          },
+          {
+            "key": "source",
+            "type": "select",
+            "label": "客户来源",
+            "required": false,
+            "options": ["线上推广", "线下活动", "客户介绍", "主动开发", "其他"]
+          },
+          {
+            "key": "status",
+            "type": "select",
+            "label": "客户状态",
+            "required": true,
+            "options": ["潜在", "跟进中", "已成交", "已流失"]
+          },
+          {
+            "key": "level",
+            "type": "select",
+            "label": "客户等级",
+            "required": false,
+            "options": ["A", "B", "C", "D"]
+          },
+          {
+            "key": "address",
+            "type": "text",
+            "label": "地址",
+            "required": false
+          },
+          {
+            "key": "owner",
+            "type": "text",
+            "label": "负责人",
+            "required": true
+          },
+          {
+            "key": "notes",
+            "type": "textarea",
+            "label": "备注",
+            "required": false
+          },
+          {
+            "key": "createdAt",
+            "type": "datetime",
+            "label": "创建时间",
+            "required": false,
+            "system": true
+          },
+          {
+            "key": "updatedAt",
+            "type": "datetime",
+            "label": "更新时间",
+            "required": false,
+            "system": true
+          }
+        ]
+      },
+      "pages": [
+        {
+          "route": "/customers",
+          "type": "list",
+          "title": "客户列表",
+          "layout": {
+            "filters": [
+              {
+                "key": "keyword",
+                "type": "search",
+                "label": "搜索",
+                "placeholder": "客户名称/联系人/电话"
+              },
+              {
+                "key": "status",
+                "type": "select",
+                "label": "状态",
+                "options": ["全部", "潜在", "跟进中", "已成交", "已流失"]
+              },
+              {
+                "key": "industry",
+                "type": "select",
+                "label": "行业",
+                "options": ["全部", "互联网", "金融", "制造业", "零售", "教育", "医疗", "其他"]
+              },
+              {
+                "key": "level",
+                "type": "select",
+                "label": "等级",
+                "options": ["全部", "A", "B", "C", "D"]
+              }
+            ],
+            "columns": [
+              { "key": "name", "label": "客户名称", "width": 150 },
+              { "key": "company", "label": "公司", "width": 180 },
+              { "key": "contact", "label": "联系人", "width": 100 },
+              { "key": "phone", "label": "电话", "width": 120 },
+              { "key": "industry", "label": "行业", "width": 80 },
+              { "key": "status", "label": "状态", "width": 80 },
+              { "key": "level", "label": "等级", "width": 60 },
+              { "key": "owner", "label": "负责人", "width": 80 },
+              { "key": "createdAt", "label": "创建时间", "width": 100 }
+            ],
+            "actions": [
+              { "type": "add", "label": "新增客户", "route": "/customers/new" }
+            ]
+          }
+        },
+        {
+          "route": "/customers/new",
+          "type": "form",
+          "title": "新增客户",
+          "layout": {
+            "fieldGroups": [
+              {
+                "title": "基本信息",
+                "fields": ["name", "company", "contact", "phone", "email"]
+              },
+              {
+                "title": "详细信息",
+                "fields": ["industry", "source", "status", "level", "address", "owner"]
+              },
+              {
+                "title": "其他信息",
+                "fields": ["notes"]
+              }
+            ]
+          }
+        },
+        {
+          "route": "/customers/:id",
+          "type": "detail",
+          "title": "客户详情",
+          "layout": {
+            "infoFields": [
+              { "key": "name", "label": "客户名称" },
+              { "key": "company", "label": "公司名称" },
+              { "key": "contact", "label": "联系人" },
+              { "key": "phone", "label": "联系电话" },
+              { "key": "email", "label": "邮箱" },
+              { "key": "industry", "label": "行业" },
+              { "key": "source", "label": "客户来源" },
+              { "key": "status", "label": "客户状态" },
+              { "key": "level", "label": "客户等级" },
+              { "key": "address", "label": "地址" },
+              { "key": "owner", "label": "负责人" },
+              { "key": "notes", "label": "备注" }
+            ],
+            "tabs": [
+              {
+                "key": "followups",
+                "label": "跟进记录",
+                "type": "related",
+                "relatedModule": "followups",
+                "displayFields": ["date", "type", "content", "attendees", "nextFollowup"]
+              },
+              {
+                "key": "leads",
+                "label": "商机",
+                "type": "related",
+                "relatedModule": "leads",
+                "displayFields": ["title", "stage", "amount", "expectedCloseDate"]
+              }
+            ],
+            "actions": [
+              { "type": "edit", "label": "编辑", "route": "/customers/:id/edit" },
+              { "type": "delete", "label": "删除" }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "leads",
+      "label": "销售线索",
+      "inferred": true,
+      "typeDefinition": {
+        "fields": [
+          {
+            "key": "id",
+            "type": "string",
+            "label": "线索ID",
+            "required": false,
+            "system": true
+          },
+          {
+            "key": "title",
+            "type": "text",
+            "label": "线索标题",
+            "required": true
+          },
+          {
+            "key": "customer",
+            "type": "relation",
+            "label": "客户",
+            "required": true,
+            "relationModule": "customers"
+          },
+          {
+            "key": "contact",
+            "type": "text",
+            "label": "联系人",
+            "required": true
+          },
+          {
+            "key": "stage",
+            "type": "select",
+            "label": "阶段",
+            "required": true,
+            "options": ["初步接触", "需求确认", "方案报价", "谈判中", "已成交", "已丢失"]
+          },
+          {
+            "key": "amount",
+            "type": "number",
+            "label": "预计金额",
+            "required": false
+          },
+          {
+            "key": "probability",
+            "type": "number",
+            "label": "成交概率(%)",
+            "required": false
+          },
+          {
+            "key": "expectedCloseDate",
+            "type": "date",
+            "label": "预计成交日期",
+            "required": false
+          },
+          {
+            "key": "source",
+            "type": "select",
+            "label": "线索来源",
+            "required": false,
+            "options": ["电话咨询", "线上咨询", "客户介绍", "市场活动", "主动开发", "其他"]
+          },
+          {
+            "key": "owner",
+            "type": "text",
+            "label": "负责人",
+            "required": true
+          },
+          {
+            "key": "description",
+            "type": "textarea",
+            "label": "需求描述",
+            "required": false
+          },
+          {
+            "key": "lostReason",
+            "type": "text",
+            "label": "流失原因",
+            "required": false
+          },
+          {
+            "key": "createdAt",
+            "type": "datetime",
+            "label": "创建时间",
+            "required": false,
+            "system": true
+          },
+          {
+            "key": "updatedAt",
+            "type": "datetime",
+            "label": "更新时间",
+            "required": false,
+            "system": true
+          }
+        ]
+      },
+      "pages": [
+        {
+          "route": "/leads",
+          "type": "list",
+          "title": "销售线索",
+          "layout": {
+            "filters": [
+              {
+                "key": "keyword",
+                "type": "search",
+                "label": "搜索",
+                "placeholder": "线索标题/客户/联系人"
+              },
+              {
+                "key": "stage",
+                "type": "select",
+                "label": "阶段",
+                "options": ["全部", "初步接触", "需求确认", "方案报价", "谈判中", "已成交", "已丢失"]
+              },
+              {
+                "key": "owner",
+                "type": "select",
+                "label": "负责人",
+                "options": ["全部", "张三", "李四", "王五"]
+              }
+            ],
+            "columns": [
+              { "key": "title", "label": "线索标题", "width": 200 },
+              { "key": "customer", "label": "客户", "width": 150 },
+              { "key": "contact", "label": "联系人", "width": 100 },
+              { "key": "stage", "label": "阶段", "width": 100 },
+              { "key": "amount", "label": "预计金额", "width": 100 },
+              { "key": "probability", "label": "成交概率", "width": 80 },
+              { "key": "expectedCloseDate", "label": "预计成交", "width": 100 },
+              { "key": "owner", "label": "负责人", "width": 80 }
+            ],
+            "actions": [
+              { "type": "add", "label": "新增线索", "route": "/leads/new" }
+            ]
+          }
+        },
+        {
+          "route": "/leads/new",
+          "type": "form",
+          "title": "新增线索",
+          "layout": {
+            "fieldGroups": [
+              {
+                "title": "基本信息",
+                "fields": ["title", "customer", "contact", "source"]
+              },
+              {
+                "title": "销售信息",
+                "fields": ["stage", "amount", "probability", "expectedCloseDate", "owner"]
+              },
+              {
+                "title": "详细描述",
+                "fields": ["description"]
+              }
+            ]
+          }
+        },
+        {
+          "route": "/leads/:id",
+          "type": "detail",
+          "title": "线索详情",
+          "layout": {
+            "infoFields": [
+              { "key": "title", "label": "线索标题" },
+              { "key": "customer", "label": "客户" },
+              { "key": "contact", "label": "联系人" },
+              { "key": "stage", "label": "阶段" },
+              { "key": "amount", "label": "预计金额" },
+              { "key": "probability", "label": "成交概率" },
+              { "key": "expectedCloseDate", "label": "预计成交日期" },
+              { "key": "source", "label": "线索来源" },
+              { "key": "owner", "label": "负责人" },
+              { "key": "description", "label": "需求描述" }
+            ],
+            "tabs": [
+              {
+                "key": "followups",
+                "label": "跟进记录",
+                "type": "related",
+                "relatedModule": "followups",
+                "displayFields": ["date", "type", "content", "nextFollowup"]
+              }
+            ],
+            "actions": [
+              { "type": "edit", "label": "编辑", "route": "/leads/:id/edit" },
+              { "type": "convert", "label": "转化为商机" },
+              { "type": "delete", "label": "删除" }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "followups",
+      "label": "跟进记录",
+      "inferred": true,
+      "typeDefinition": {
+        "fields": [
+          {
+            "key": "id",
+            "type": "string",
+            "label": "记录ID",
+            "required": false,
+            "system": true
+          },
+          {
+            "key": "customer",
+            "type": "relation",
+            "label": "客户",
+            "required": true,
+            "relationModule": "customers"
+          },
+          {
+            "key": "lead",
+            "type": "relation",
+            "label": "关联线索",
+            "required": false,
+            "relationModule": "leads"
+          },
+          {
+            "key": "type",
+            "type": "select",
+            "label": "跟进方式",
+            "required": true,
+            "options": ["电话", "拜访", "线上沟通", "邮件", "其他"]
+          },
+          {
+            "key": "date",
+            "type": "date",
+            "label": "跟进日期",
+            "required": true
+          },
+          {
+            "key": "content",
+            "type": "textarea",
+            "label": "跟进内容",
+            "required": true
+          },
+          {
+            "key": "attendees",
+            "type": "text",
+            "label": "参与人",
+            "required": false
+          },
+          {
+            "key": "nextFollowup",
+            "type": "date",
+            "label": "下次跟进",
+            "required": false
+          },
+          {
+            "key": "status",
+            "type": "select",
+            "label": "状态",
+            "required": true,
+            "options": ["待跟进", "跟进中", "已完成", "已取消"]
+          },
+          {
+            "key": "owner",
+            "type": "text",
+            "label": "记录人",
+            "required": true
+          },
+          {
+            "key": "createdAt",
+            "type": "datetime",
+            "label": "创建时间",
+            "required": false,
+            "system": true
+          },
+          {
+            "key": "updatedAt",
+            "type": "datetime",
+            "label": "更新时间",
+            "required": false,
+            "system": true
+          }
+        ]
+      },
+      "pages": [
+        {
+          "route": "/followups",
+          "type": "list",
+          "title": "跟进记录",
+          "layout": {
+            "filters": [
+              {
+                "key": "keyword",
+                "type": "search",
+                "label": "搜索",
+                "placeholder": "客户/内容"
+              },
+              {
+                "key": "type",
+                "type": "select",
+                "label": "方式",
+                "options": ["全部", "电话", "拜访", "线上沟通", "邮件", "其他"]
+              },
+              {
+                "key": "status",
+                "type": "select",
+                "label": "状态",
+                "options": ["全部", "待跟进", "跟进中", "已完成", "已取消"]
+              },
+              {
+                "key": "dateRange",
+                "type": "dateRange",
+                "label": "日期范围"
+              }
+            ],
+            "columns": [
+              { "key": "date", "label": "跟进日期", "width": 100 },
+              { "key": "customer", "label": "客户", "width": 150 },
+              { "key": "type", "label": "方式", "width": 80 },
+              { "key": "content", "label": "跟进内容", "width": 300 },
+              { "key": "attendees", "label": "参与人", "width": 100 },
+              { "key": "status", "label": "状态", "width": 80 },
+              { "key": "nextFollowup", "label": "下次跟进", "width": 100 },
+              { "key": "owner", "label": "记录人", "width": 80 }
+            ],
+            "actions": [
+              { "type": "add", "label": "新增记录", "route": "/followups/new" }
+            ]
+          }
+        },
+        {
+          "route": "/followups/new",
+          "type": "form",
+          "title": "新增跟进记录",
+          "layout": {
+            "fieldGroups": [
+              {
+                "title": "基本信息",
+                "fields": ["customer", "lead", "type", "date", "status"]
+              },
+              {
+                "title": "跟进详情",
+                "fields": ["content", "attendees", "nextFollowup"]
+              }
+            ]
+          }
+        },
+        {
+          "route": "/followups/:id",
+          "type": "detail",
+          "title": "跟进记录详情",
+          "layout": {
+            "infoFields": [
+              { "key": "customer", "label": "客户" },
+              { "key": "lead", "label": "关联线索" },
+              { "key": "type", "label": "跟进方式" },
+              { "key": "date", "label": "跟进日期" },
+              { "key": "content", "label": "跟进内容" },
+              { "key": "attendees", "label": "参与人" },
+              { "key": "nextFollowup", "label": "下次跟进" },
+              { "key": "status", "label": "状态" },
+              { "key": "owner", "label": "记录人" }
+            ],
+            "tabs": [],
+            "actions": [
+              { "type": "edit", "label": "编辑", "route": "/followups/:id/edit" },
+              { "type": "delete", "label": "删除" }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "dashboard": {
+    "name": "dashboard",
+    "label": "数据仪表盘",
+    "inferred": true,
+    "layout": {
+      "widgets": [
+        {
+          "type": "statCard",
+          "title": "总客户数",
+          "dataSource": "customers",
+          "metric": "count",
+          "size": "small",
+          "icon": "users"
+        },
+        {
+          "type": "statCard",
+          "title": "活跃线索",
+          "dataSource": "leads",
+          "metric": "count",
+          "filters": { "stage": ["初步接触", "需求确认", "方案报价", "谈判中"] },
+          "size": "small",
+          "icon": "target"
+        },
+        {
+          "type": "statCard",
+          "title": "本月新增客户",
+          "dataSource": "customers",
+          "metric": "count",
+          "filters": { "dateRange": "thisMonth" },
+          "size": "small",
+          "icon": "userPlus"
+        },
+        {
+          "type": "statCard",
+          "title": "待跟进任务",
+          "dataSource": "followups",
+          "metric": "count",
+          "filters": { "status": ["待跟进"] },
+          "size": "small",
+          "icon": "clock"
+        },
+        {
+          "type": "chart",
+          "title": "销售漏斗",
+          "chartType": "funnel",
+          "dataSource": "leads",
+          "dimension": "stage",
+          "metric": "count",
+          "size": "half"
+        },
+        {
+          "type": "chart",
+          "title": "客户行业分布",
+          "chartType": "pie",
+          "dataSource": "customers",
+          "dimension": "industry",
+          "metric": "count",
+          "size": "half"
+        },
+        {
+          "type": "chart",
+          "title": "线索阶段分布",
+          "chartType": "bar",
+          "dataSource": "leads",
+          "dimension": "stage",
+          "metric": "count",
+          "size": "half"
+        },
+        {
+          "type": "chart",
+          "title": "客户增长趋势",
+          "chartType": "line",
+          "dataSource": "customers",
+          "dimension": "createdAt",
+          "metric": "count",
+          "timeGranularity": "week",
+          "size": "half"
+        },
+        {
+          "type": "chart",
+          "title": "跟进方式分布",
+          "chartType": "pie",
+          "dataSource": "followups",
+          "dimension": "type",
+          "metric": "count",
+          "size": "half"
+        },
+        {
+          "type": "chart",
+          "title": "预计金额统计",
+          "chartType": "bar",
+          "dataSource": "leads",
+          "dimension": "stage",
+          "metric": "sum",
+          "valueField": "amount",
+          "size": "half"
+        },
+        {
+          "type": "table",
+          "title": "最近跟进记录",
+          "dataSource": "followups",
+          "columns": ["date", "customer", "type", "content", "owner"],
+          "limit": 5,
+          "size": "full"
+        },
+        {
+          "type": "table",
+          "title": "高价值线索",
+          "dataSource": "leads",
+          "columns": ["title", "customer", "stage", "amount", "probability", "owner"],
+          "sortBy": "amount",
+          "sortOrder": "desc",
+          "limit": 5,
+          "size": "full"
+        }
+      ]
+    }
+  },
+  "globalRules": {
+    "statusFlows": {
+      "customers": {
+        "statuses": ["潜在", "跟进中", "已成交", "已流失"],
+        "transitions": {
+          "潜在": ["跟进中", "已流失"],
+          "跟进中": ["已成交", "已流失"],
+          "已成交": [],
+          "已流失": ["潜在", "跟进中"]
+        },
+        "colorMap": {
+          "潜在": "gray",
+          "跟进中": "blue",
+          "已成交": "green",
+          "已流失": "red"
+        }
+      },
+      "leads": {
+        "statuses": ["初步接触", "需求确认", "方案报价", "谈判中", "已成交", "已丢失"],
+        "transitions": {
+          "初步接触": ["需求确认", "已丢失"],
+          "需求确认": ["方案报价", "已丢失"],
+          "方案报价": ["谈判中", "已丢失"],
+          "谈判中": ["已成交", "已丢失"],
+          "已成交": [],
+          "已丢失": ["初步接触"]
+        },
+        "colorMap": {
+          "初步接触": "gray",
+          "需求确认": "blue",
+          "方案报价": "yellow",
+          "谈判中": "orange",
+          "已成交": "green",
+          "已丢失": "red"
+        }
+      },
+      "followups": {
+        "statuses": ["待跟进", "跟进中", "已完成", "已取消"],
+        "transitions": {
+          "待跟进": ["跟进中", "已完成", "已取消"],
+          "跟进中": ["已完成", "已取消"],
+          "已完成": [],
+          "已取消": ["待跟进"]
+        },
+        "colorMap": {
+          "待跟进": "gray",
+          "跟进中": "blue",
+          "已完成": "green",
+          "已取消": "red"
+        }
+      }
+    },
+    "navigation": {
+      "items": [
+        {
+          "label": "工作台",
+          "route": "/dashboard",
+          "icon": "layoutDashboard"
+        },
+        {
+          "label": "客户管理",
+          "route": "/customers",
+          "icon": "users"
+        },
+        {
+          "label": "销售线索",
+          "route": "/leads",
+          "icon": "target"
+        },
+        {
+          "label": "跟进记录",
+          "route": "/followups",
+          "icon": "phone"
+        },
+        {
+          "label": "数据报表",
+          "route": "/reports",
+          "icon": "barChart3"
+        }
+      ]
+    }
+  },
+  "dictionary": {
+    "customers": {
+      "industry": {
+        "互联网": { "label": "互联网", "value": "internet" },
+        "金融": { "label": "金融", "value": "finance" },
+        "制造业": { "label": "制造业", "value": "manufacturing" },
+        "零售": { "label": "零售", "value": "retail" },
+        "教育": { "label": "教育", "value": "education" },
+        "医疗": { "label": "医疗", "value": "healthcare" },
+        "其他": { "label": "其他", "value": "other" }
+      },
+      "source": {
+        "线上推广": { "label": "线上推广", "value": "online" },
+        "线下活动": { "label": "线下活动", "value": "offline" },
+        "客户介绍": { "label": "客户介绍", "value": "referral" },
+        "主动开发": { "label": "主动开发", "value": "outbound" },
+        "其他": { "label": "其他", "value": "other" }
+      },
+      "level": {
+        "A": { "label": "A级（高价值）", "value": "A", "color": "red" },
+        "B": { "label": "B级（中价值）", "value": "B", "color": "orange" },
+        "C": { "label": "C级（普通）", "value": "C", "color": "blue" },
+        "D": { "label": "D级（低价值）", "value": "D", "color": "gray" }
+      }
+    },
+    "leads": {
+      "source": {
+        "电话咨询": { "label": "电话咨询", "value": "phone" },
+        "线上咨询": { "label": "线上咨询", "value": "online" },
+        "客户介绍": { "label": "客户介绍", "value": "referral" },
+        "市场活动": { "label": "市场活动", "value": "event" },
+        "主动开发": { "label": "主动开发", "value": "outbound" },
+        "其他": { "label": "其他", "value": "other" }
+      }
+    },
+    "followups": {
+      "type": {
+        "电话": { "label": "电话", "value": "phone", "icon": "phone" },
+        "拜访": { "label": "拜访", "value": "visit", "icon": "user" },
+        "线上沟通": { "label": "线上沟通", "value": "online", "icon": "messageCircle" },
+        "邮件": { "label": "邮件", "value": "email", "icon": "mail" },
+        "其他": { "label": "其他", "value": "other", "icon": "moreHorizontal" }
+      }
+    }
+  },
+  "sitemap": {
+    "items": [
+      {
+        "label": "工作台",
+        "route": "/dashboard",
+        "children": []
+      },
+      {
+        "label": "客户管理",
+        "route": "/customers",
+        "children": [
+          { "label": "客户列表", "route": "/customers" },
+          { "label": "新增客户", "route": "/customers/new" },
+          { "label": "客户详情", "route": "/customers/:id" },
+          { "label": "编辑客户", "route": "/customers/:id/edit" }
+        ]
+      },
+      {
+        "label": "销售线索",
+        "route": "/leads",
+        "children": [
+          { "label": "线索列表", "route": "/leads" },
+          { "label": "新增线索", "route": "/leads/new" },
+          { "label": "线索详情", "route": "/leads/:id" },
+          { "label": "编辑线索", "route": "/leads/:id/edit" }
+        ]
+      },
+      {
+        "label": "跟进记录",
+        "route": "/followups",
+        "children": [
+          { "label": "跟进记录", "route": "/followups" },
+          { "label": "新增记录", "route": "/followups/new" },
+          { "label": "记录详情", "route": "/followups/:id" },
+          { "label": "编辑记录", "route": "/followups/:id/edit" }
+        ]
+      },
+      {
+        "label": "数据报表",
+        "route": "/reports",
+        "children": [
+          { "label": "销售报表", "route": "/reports/sales" },
+          { "label": "客户分析", "route": "/reports/customers" },
+          { "label": "绩效统计", "route": "/reports/performance" }
+        ]
+      }
+    ]
+  },
+  "mockData": {
+    "customers": [
+      {
+        "id": "C001",
+        "name": "张明",
+        "company": "北京科技创新有限公司",
+        "contact": "张明",
+        "phone": "13800138001",
+        "email": "zhangming@tech.com",
+        "industry": "互联网",
+        "source": "线上推广",
+        "status": "跟进中",
+        "level": "A",
+        "address": "北京市海淀区中关村大街1号",
+        "owner": "李销售",
+        "notes": "对我们的CRM系统很感兴趣，预算充足",
+        "createdAt": "2026-03-15T10:30:00",
+        "updatedAt": "2026-03-25T14:20:00"
+      },
+      {
+        "id": "C002",
+        "name": "王芳",
+        "company": "上海金融服务集团",
+        "contact": "王芳",
+        "phone": "13800138002",
+        "email": "wangfang@finance.com",
+        "industry": "金融",
+        "source": "客户介绍",
+        "status": "已成交",
+        "level": "A",
+        "address": "上海市浦东新区陆家嘴环路100号",
+        "owner": "李销售",
+        "notes": "已签合同，等待实施",
+        "createdAt": "2026-02-20T09:00:00",
+        "updatedAt": "2026-03-10T16:30:00"
+      },
+      {
+        "id": "C003",
+        "name": "刘强",
+        "company": "深圳智能制造股份",
+        "contact": "刘强",
+        "phone": "13800138003",
+        "email": "liuqiang@manufacturing.com",
+        "industry": "制造业",
+        "source": "线下活动",
+        "status": "潜在",
+        "level": "B",
+        "address": "深圳市南山区科技园",
+        "owner": "张销售",
+        "notes": "参加行业展会认识，后续跟进",
+        "createdAt": "2026-03-20T14:00:00",
+        "updatedAt": "2026-03-20T14:00:00"
+      },
+      {
+        "id": "C004",
+        "name": "陈静",
+        "company": "杭州在线教育科技",
+        "contact": "陈静",
+        "phone": "13800138004",
+        "email": "chenjing@education.com",
+        "industry": "教育",
+        "source": "主动开发",
+        "status": "跟进中",
+        "level": "B",
+        "address": "杭州市余杭区文一西路",
+        "owner": "王销售",
+        "notes": "在对比多个CRM产品",
+        "createdAt": "2026-03-10T11:00:00",
+        "updatedAt": "2026-03-26T10:15:00"
+      },
+      {
+        "id": "C005",
+        "name": "赵伟",
+        "company": "广州零售连锁企业",
+        "contact": "赵伟",
+        "phone": "13800138005",
+        "email": "zhaowei@retail.com",
+        "industry": "零售",
+        "source": "线上推广",
+        "status": "已流失",
+        "level": "C",
+        "address": "广州市天河区天河路",
+        "owner": "李销售",
+        "notes": "预算不足，暂不采购",
+        "createdAt": "2026-01-15T15:30:00",
+        "updatedAt": "2026-03-05T09:00:00"
+      }
+    ],
+    "leads": [
+      {
+        "id": "L001",
+        "title": "CRM系统采购项目",
+        "customer": "C001",
+        "contact": "张明",
+        "stage": "方案报价",
+        "amount": 150000,
+        "probability": 60,
+        "expectedCloseDate": "2026-04-30",
+        "source": "线上咨询",
+        "owner": "李销售",
+        "description": "需要为销售团队50人配置CRM系统，预算15万左右，要求支持移动端",
+        "createdAt": "2026-03-15T10:30:00",
+        "updatedAt": "2026-03-25T14:20:00"
+      },
+      {
+        "id": "L002",
+        "title": "销售管理系统升级",
+        "customer": "C003",
+        "contact": "刘强",
+        "stage": "需求确认",
+        "amount": 200000,
+        "probability": 40,
+        "expectedCloseDate": "2026-05-15",
+        "source": "线下活动",
+        "owner": "张销售",
+        "description": "现有系统老旧，需要全面升级，计划Q2启动",
+        "createdAt": "2026-03-20T14:00:00",
+        "updatedAt": "2026-03-26T11:30:00"
+      },
+      {
+        "id": "L003",
+        "title": "教育行业CRM解决方案",
+        "customer": "C004",
+        "contact": "陈静",
+        "stage": "谈判中",
+        "amount": 80000,
+        "probability": 75,
+        "expectedCloseDate": "2026-04-10",
+        "source": "主动开发",
+        "owner": "王销售",
+        "description": "在线教育机构，需要管理学员和销售线索",
+        "createdAt": "2026-03-10T11:00:00",
+        "updatedAt": "2026-03-26T16:00:00"
+      },
+      {
+        "id": "L004",
+        "title": "零售门店管理系统",
+        "customer": "C005",
+        "contact": "赵伟",
+        "stage": "已丢失",
+        "amount": 50000,
+        "probability": 0,
+        "expectedCloseDate": "2026-03-20",
+        "source": "线上推广",
+        "owner": "李销售",
+        "description": "连锁零售门店管理，预算紧张",
+        "lostReason": "预算不足，选择竞品",
+        "createdAt": "2026-01-15T15:30:00",
+        "updatedAt": "2026-03-05T09:00:00"
+      },
+      {
+        "id": "L005",
+        "title": "金融行业客户管理平台",
+        "customer": "C002",
+        "contact": "王芳",
+        "stage": "已成交",
+        "amount": 300000,
+        "probability": 100,
+        "expectedCloseDate": "2026-03-10",
+        "source": "客户介绍",
+        "owner": "李销售",
+        "description": "金融服务集团，高端定制需求",
+        "createdAt": "2026-02-20T09:00:00",
+        "updatedAt": "2026-03-10T16:30:00"
+      }
+    ],
+    "followups": [
+      {
+        "id": "F001",
+        "customer": "C001",
+        "lead": "L001",
+        "type": "拜访",
+        "date": "2026-03-25",
+        "content": "现场演示产品功能，客户对移动端功能非常满意，讨论了实施计划和时间节点",
+        "attendees": "李销售、张明（客户IT经理）",
+        "nextFollowup": "2026-04-01",
+        "status": "已完成",
+        "owner": "李销售",
+        "createdAt": "2026-03-25T18:00:00",
+        "updatedAt": "2026-03-25T18:00:00"
+      },
+      {
+        "id": "F002",
+        "customer": "C003",
+        "lead": "L002",
+        "type": "电话",
+        "date": "2026-03-26",
+        "content": "电话沟通客户需求，确认了系统升级的核心诉求：移动端支持、数据分析功能、权限管理",
+        "attendees": "张销售",
+        "nextFollowup": "2026-03-30",
+        "status": "跟进中",
+        "owner": "张销售",
+        "createdAt": "2026-03-26T10:00:00",
+        "updatedAt": "2026-03-26T10:00:00"
+      },
+      {
+        "id": "F003",
+        "customer": "C004",
+        "lead": "L003",
+        "type": "线上沟通",
+        "date": "2026-03-26",
+        "content": "视频会议演示产品，客户对价格有疑虑，正在申请内部审批",
+        "attendees": "王销售、陈静（客户采购负责人）",
+        "nextFollowup": "2026-03-28",
+        "status": "跟进中",
+        "owner": "王销售",
+        "createdAt": "2026-03-26T14:30:00",
+        "updatedAt": "2026-03-26T14:30:00"
+      },
+      {
+        "id": "F004",
+        "customer": "C001",
+        "lead": "L001",
+        "type": "邮件",
+        "date": "2026-03-22",
+        "content": "发送产品详细方案和报价单",
+        "attendees": "李销售",
+        "nextFollowup": "2026-03-25",
+        "status": "已完成",
+        "owner": "李销售",
+        "createdAt": "2026-03-22T16:00:00",
+        "updatedAt": "2026-03-22T16:00:00"
+      },
+      {
+        "id": "F005",
+        "customer": "C002",
+        "lead": "L005",
+        "type": "拜访",
+        "date": "2026-03-08",
+        "content": "签署合同，确认实施计划",
+        "attendees": "李销售、王芳（客户总监）",
+        "nextFollowup": "2026-03-15",
+        "status": "已完成",
+        "owner": "李销售",
+        "createdAt": "2026-03-08T17:00:00",
+        "updatedAt": "2026-03-08T17:00:00"
+      }
+    ]
+  }
+}
